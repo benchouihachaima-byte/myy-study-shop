@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
 <body>
-    <br><br>
-    <h1>مرحباً بكم في موقعنا</h1>
-    <p>شكراً لثقتكم بنا</p>
-    <br><br>
-    <a href="/levels" class="btn-main">عرض المستويات الدراسية</a>
+
+    <!-- هنا تضعين صورتك التي صممتِها -->
+    <a href="/levels">
+        <img src="{{ url_for('static', filename='images/home.png') }}" class="box-image" alt="الواجهة">
+    </a>
+
 </body>
 </html>

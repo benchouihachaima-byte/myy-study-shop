@@ -1,46 +1,30 @@
-/* الخلفية لكل الصفحات */
 body {
-    background: linear-gradient(135deg, #ffb7c5, #ffffff);
-    min-height: 100vh;
-    font-family: sans-serif;
+    background-color: #fcfcfc;
     text-align: center;
-    margin: 0;
-    padding: 20px;
-    direction: rtl;
+    font-family: 'Arial', sans-serif;
 }
 
-/* تنسيق النصوص والزر في الصفحة الأولى */
-h1 { color: #d81b60; margin-top: 50px; }
-.btn-main {
-    background: #ff6f91;
-    color: white;
-    padding: 15px 30px;
-    border-radius: 50px;
-    text-decoration: none;
-    font-size: 20px;
+/* هذا الكود يجعل الصور تظهر كأنها بطاقات */
+.box-image {
+    width: 300px;
+    border: 2px dashed #e8c1c1;
+    border-radius: 20px;
+    padding: 10px;
+    margin: 20px;
+    transition: 0.3s;
 }
 
-/* المربعات في صفحة الملخصات */
-.card {
-    background: white;
-    padding: 20px;
-    margin: 15px;
-    border-radius: 15px;
+.box-image:hover {
+    transform: scale(1.05);
+}
+
+/* تنسيق الأزرار (تلغرام وواتساب) */
+.btn {
     display: inline-block;
-    width: 250px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-}
-
-/* لون كتابة الملخص داخل المربع */
-.card h3 { color: #ff80ab; }
-
-/* أزرار التواصل الجديدة */
-.btn-contact {
-    display: block;
-    margin: 5px 0;
-    padding: 8px;
-    background: #ffb7c5;
+    padding: 10px 20px;
+    margin: 5px;
+    background-color: #e8c1c1;
     color: white;
     text-decoration: none;
-    border-radius: 5px;
+    border-radius: 10px;
 }
