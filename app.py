@@ -2,20 +2,33 @@ from flask import Flask, render_template
 
 app = Flask(__name__)
 
-# قائمة الملخصات
-my_summaries = [
-    {"name": "ملخص الفيزياء: النووي", "price": "500 دج"},
-    {"name": "ملخص الرياضيات: الدوال", "price": "600 دج"},
-    {"name": "ملخص العلوم: المناعة", "price": "450 دج"}
-]
+# قاعدة البيانات منظمة: المستوى -> المادة -> قائمة الملخصات
+data = {
+    "السنة الأولى": {
+        "الرياضيات": ["دوال 1", "هندسة 1"],
+        "الفيزياء": ["قياسات فيزيائية"]
+    },
+    "السنة الثانية": {
+        "الرياضيات": ["دوال 2", "متتاليات"],
+        "العلوم": ["المناعة"]
+    },
+    "السنة الثالثة": {
+        "الرياضيات": ["دوال أسية"],
+        "الفيزياء": ["النووي"]
+    }
+}
 
 @app.route('/')
 def home():
     return render_template('home.html')
 
-@app.route('/products')
-def products():
-    return render_template('index.html', summaries=my_summaries)
+@app.route('/levels')
+def levels():
+    return render_template('levels.html')
+
+@app.route('/subjects/<level>')
+def subjects(level):
+    return render_template('subjects.html', level=level, subjects=data.get(level, {}))
 
 if __name__ == '__main__':
     app.run(debug=True)

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+    <h1>مواد {{ level }}</h1>
+    {% for subject, items in subjects.items() %}
+    <div class="card">
+        <h3>📂 {{ subject }}</h3>
+        {% for item in items %}
+        <p>📄 {{ item }}</p>
+        {% endfor %}
+        <a href="https://wa.me/رقمك" class="btn-contact">طلب عبر واتساب</a>
+        <a href="https://t.me/معرفك" class="btn-contact">طلب عبر تلغرام</a>
+    </div>
+    {% endfor %}
+    <br>
+    <a href="/levels">العودة للمستويات</a>
+</body>
+</html>

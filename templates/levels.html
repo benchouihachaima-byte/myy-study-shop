@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+    <h1>اختر السنة الدراسية</h1>
+    {% for level in ['السنة الأولى', 'السنة الثانية', 'السنة الثالثة'] %}
+    <a href="/subjects/{{ level }}" class="card" style="display:block; margin: 20px auto; text-decoration:none;">
+        <h3>{{ level }}</h3>
+    </a>
+    {% endfor %}
+</body>
+</html>
