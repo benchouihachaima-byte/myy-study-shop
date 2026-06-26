@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>قائمة الملخصات</h1>
+    
+    {% for item in summaries %}
+    <div class="card">
+        <div style="background:#fce4ec; height:100px; margin-bottom:10px; border-radius:10px; display:flex; align-items:center; justify-content:center;">
+            صورة الملخص
+        </div>
+        
+        <h3>{{ item.name }}</h3>
+        <p>السعر: {{ item.price }}</p>
+        
+        <a href="https://wa.me/رقمك" class="btn-contact">واتساب</a>
+        <a href="https://t.me/معرفك" class="btn-contact">تلغرام</a>
+        <a href="viber://chat?number=رقمك" class="btn-contact">فايبر</a>
+    </div>
+    {% endfor %}
+</body>
+</html>
